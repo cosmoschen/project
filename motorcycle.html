@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MORI 城市機車概念介紹，以簡約設計描繪日常移動的另一種想像。">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>MORI — 城市移動概念</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --white: #fff;
+      --ink: #202b25;
+      --muted: #727a72;
+      --green: #355847;
+      --green-dark: #233c30;
+      --lime: #d7ed9b;
+      --line: #e4e6de;
+      --serif: Georgia, "Noto Serif TC", serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #769a55; outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+
+    .topbar { height: 82px; display: flex; align-items: center; }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--green);
+      border-radius: 50%;
+      color: var(--green);
+      font: 700 14px var(--serif);
+    }
+    .brand-name { font-size: 13px; font-weight: 700; letter-spacing: 3px; }
+    .nav-links { display: flex; align-items: center; gap: 34px; color: #525c54; font-size: 13px; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-note { color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+
+    .hero {
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: center;
+      gap: 24px;
+      padding: 48px 6.5% 56px;
+      overflow: hidden;
+      position: relative;
+      border-radius: 8px;
+      background: #e9eee4;
+    }
+    .hero::after {
+      content: "";
+      width: 460px;
+      height: 460px;
+      position: absolute;
+      top: -190px;
+      right: -120px;
+      border: 1px solid rgba(53, 88, 71, .12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 1; padding-block: 12px; }
+    .eyebrow {
+      margin: 0 0 22px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      margin-bottom: 20px;
+      font: 500 clamp(54px, 6vw, 78px)/.98 var(--serif);
+      letter-spacing: -3px;
+    }
+    .hero h1 span { display: block; color: var(--green); font-style: italic; }
+    .hero-description {
+      max-width: 390px;
+      margin-bottom: 30px;
+      color: #5f6b61;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 0 19px;
+      border-radius: 3px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .button span { font-size: 18px; line-height: 1; }
+    .hero-art { min-width: 0; position: relative; z-index: 1; margin: 0 -7% 0 -3%; }
+    .hero-art svg { width: 100%; height: auto; display: block; }
+    .art-caption {
+      position: absolute;
+      right: 7%;
+      bottom: 3%;
+      color: #718074;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 70px;
+      align-items: start;
+      padding-block: 116px 74px;
+    }
+    .section-label {
+      margin: 0 0 18px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .intro h2, .details h2 {
+      margin: 0;
+      font: 500 clamp(34px, 4vw, 48px)/1.2 var(--serif);
+      letter-spacing: -1.5px;
+    }
+    .intro-copy { padding-top: 6px; color: var(--muted); font-size: 14px; line-height: 2; }
+    .intro-copy p { margin-bottom: 15px; }
+
+    .features { padding-block: 40px 110px; }
+    .feature-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+    .feature-heading h2 {
+      margin: 0;
+      font: 500 34px/1.2 var(--serif);
+      letter-spacing: -1px;
+    }
+    .feature-heading > p { margin: 0 0 3px; color: var(--muted); font-size: 12px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature-card {
+      min-height: 226px;
+      padding: 27px 26px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.52);
+    }
+    .feature-number { color: #8c9a8b; font: italic 16px var(--serif); }
+    .feature-card h3 { margin: 30px 0 10px; font: 500 21px var(--serif); }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 70px;
+      padding: 68px 7%;
+      border-radius: 6px;
+      background: var(--green-dark);
+      color: var(--white);
+    }
+    .details .section-label { color: var(--lime); }
+    .details h2 { max-width: 400px; margin-bottom: 18px; }
+    .details-copy { max-width: 430px; margin: 0; color: rgba(255,255,255,.7); font-size: 13px; line-height: 1.9; }
+    .detail-list { margin: 0; padding: 0; list-style: none; }
+    .detail-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 17px 0;
+      border-bottom: 1px solid rgba(255,255,255,.19);
+      font-size: 12px;
+    }
+    .detail-list li:first-child { border-top: 1px solid rgba(255,255,255,.19); }
+    .detail-list span:first-child { color: rgba(255,255,255,.62); }
+    .detail-list span:last-child { text-align: right; }
+    .disclaimer { margin: 17px 0 0; color: rgba(255,255,255,.52); font-size: 10px; line-height: 1.7; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 34px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .3px;
+    }
+    footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, 560px); }
+      .topbar { height: 70px; }
+      .nav-note { display: none; }
+      .nav-links { gap: 18px; font-size: 12px; }
+      .hero { min-height: unset; grid-template-columns: 1fr; gap: 0; padding: 58px 8% 30px; }
+      .hero-copy { padding: 0; }
+      .hero h1 { font-size: clamp(56px, 12vw, 76px); }
+      .hero-description { max-width: 440px; }
+      .hero-art { margin: 12px -8% 0; }
+      .art-caption { right: 9%; bottom: 0; }
+      .intro { grid-template-columns: 1fr; gap: 24px; padding-block: 78px 54px; }
+      .intro-copy { max-width: 600px; }
+      .features { padding-block: 28px 76px; }
+      .feature-grid { grid-template-columns: 1fr; gap: 10px; }
+      .feature-card { min-height: unset; padding: 22px; }
+      .feature-card h3 { margin-top: 18px; }
+      .details { grid-template-columns: 1fr; gap: 34px; padding: 42px 8%; }
+    }
+    @media (max-width: 440px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand { gap: 8px; }
+      .brand-name { font-size: 11px; letter-spacing: 2px; }
+      .nav-links { gap: 13px; font-size: 11px; }
+      .hero { padding-inline: 7%; }
+      .hero h1 { letter-spacing: -2px; }
+      .feature-heading { display: block; }
+      .feature-heading > p { margin-top: 8px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <nav class="nav" aria-label="主要導覽">
+      <a class="brand" href="#top" aria-label="MORI 回到首頁">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-name">MORI MOTOR</span>
+      </a>
+      <div class="nav-links">
+        <a href="#design">設計理念</a>
+        <a href="#highlights">概念特色</a>
+      </div>
+      <span class="nav-note">CITY MOTION, MADE SIMPLE</span>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A THOUGHTFUL CITY RIDE</p>
+        <h1 id="hero-title">日常移動，<span>自在一點。</span></h1>
+        <p class="hero-description">MORI 是一個為城市日常而生的機車概念。以簡潔線條與輕鬆節奏，描繪每一段熟悉路程的新想像。</p>
+        <a class="button" href="#design">認識設計理念 <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 720 440" role="img" aria-labelledby="scooter-title scooter-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="scooter-title">MORI 都會機車概念插畫</title>
+          <desc id="scooter-desc">以淺綠和深綠色塊繪製的都會速克達側面示意圖。</desc>
+          <ellipse cx="371" cy="355" rx="270" ry="18" fill="#cfd8cc"/>
+          <circle cx="207" cy="316" r="67" fill="#27352e"/>
+          <circle cx="207" cy="316" r="43" fill="#dfe5da"/>
+          <circle cx="207" cy="316" r="12" fill="#78877a"/>
+          <circle cx="548" cy="316" r="67" fill="#27352e"/>
+          <circle cx="548" cy="316" r="43" fill="#dfe5da"/>
+          <circle cx="548" cy="316" r="12" fill="#78877a"/>
+          <path d="M207 316h72l55-113 83 11 67 102h64" fill="none" stroke="#617568" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m271 308 44 5 31-86-45-7-43 62z" fill="#344c3d"/>
+          <path d="M299 217c8-25 34-42 70-42h74c19 0 32 7 43 21l26 38-41 35H337l-38-16z" fill="#66816e"/>
+          <path d="M350 175c8-28 31-46 65-48h72c17 0 29 8 38 22l16 27z" fill="#344c3d"/>
+          <path d="M457 127h35c17 0 30 9 40 25l32 50-26 20-40-54h-61z" fill="#819686"/>
+          <path d="m527 197 29 2c14 1 24 11 29 25l16 48-30 11-27-49-32-9z" fill="#66816e"/>
+          <path d="m564 193 30-7 11 8-7 9-30 1z" fill="#d7ed9b"/>
+          <path d="m304 211-35-16 12-10 42 13" fill="none" stroke="#27352e" stroke-width="8" stroke-linecap="round"/>
+          <path d="M367 178c4-11 13-18 25-18h65" fill="none" stroke="#b6c8b7" stroke-width="5" stroke-linecap="round"/>
+          <path d="m440 263-18 50h-43" fill="none" stroke="#d7ed9b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M391 314h52" fill="none" stroke="#27352e" stroke-width="8" stroke-linecap="round"/>
+          <path d="M328 280h81" fill="none" stroke="#a9b9a9" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="207" cy="316" r="5" fill="#27352e"/>
+          <circle cx="548" cy="316" r="5" fill="#27352e"/>
+          <path d="M123 375h474" stroke="#b8c5b8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="620" cy="108" r="5" fill="#a8b89e"/>
+          <circle cx="638" cy="130" r="3" fill="#a8b89e"/>
+        </svg>
+        <figcaption class="art-caption">MORI · URBAN CONCEPT</figcaption>
+      </figure>
+    </section>
+
+    <section class="intro" id="design" aria-labelledby="design-title">
+      <div>
+        <p class="section-label">DESIGNED FOR THE EVERYDAY</p>
+        <h2 id="design-title">熟悉的街道，<br>也值得好好感受。</h2>
+      </div>
+      <div class="intro-copy">
+        <p>穿過巷口、停在喜歡的店前，城市生活由一段段短短的路程組成。MORI 從這些日常片刻出發，將俐落外型與從容氛圍放進同一個設計想像。</p>
+        <p>這不是規格表，而是一個關於城市移動的概念提案：簡單、親切，並且為自己的生活節奏留一點空間。</p>
+      </div>
+    </section>
+
+    <section class="features" id="highlights" aria-labelledby="highlights-title">
+      <div class="feature-heading">
+        <div>
+          <p class="section-label">THE LITTLE THINGS</p>
+          <h2 id="highlights-title">概念特色</h2>
+        </div>
+        <p>從日常使用情境出發的設計想像</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-number">01</span>
+          <h3>俐落輪廓</h3>
+          <p>以簡潔比例勾勒車身，讓視覺線條融入城市街景。</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number">02</span>
+          <h3>貼近日常</h3>
+          <p>從通勤、採買到週末出走，想像更自在的移動方式。</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number">03</span>
+          <h3>恰好的留白</h3>
+          <p>不追求多餘裝飾，讓實用與個人風格保有平衡。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="details" aria-labelledby="details-title">
+      <div>
+        <p class="section-label">A CONCEPT, NOT A SPEC SHEET</p>
+        <h2 id="details-title">先從一段想像出發。</h2>
+        <p class="details-copy">MORI 為虛構的都會機車概念車。本頁用來介紹設計方向，不代表實際販售車款、性能、配備或價格。</p>
+      </div>
+      <div>
+        <ul class="detail-list">
+          <li><span>概念名稱</span><span>MORI 城市移動</span></li>
+          <li><span>設計方向</span><span>簡約・都會・日常</span></li>
+          <li><span>車款與規格</span><span>虛構示意，尚無實際規格</span></li>
+        </ul>
+        <p class="disclaimer">插畫為頁面內嵌原創示意圖，僅供概念展示。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>MORI MOTOR · 城市移動概念</p>
+    <p>虛構概念介紹頁，非實際販售資訊。</p>
+  </footer>
+</body>
+</html>
